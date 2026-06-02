@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetCare — учет домашних питомцев</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <nav class="navbar">
+        <div class="logo">🐾 PetCare</div>
+        <button class="burger" id="burger" aria-label="Открыть меню">☰</button>
+        <div class="nav-links" id="navLinks">
+          <button class="nav-btn active" data-page="home">Главная</button>
+          <button class="nav-btn" data-page="about">О нас</button>
+          <button class="nav-btn" data-page="auth">Вход</button>
+          <button class="nav-btn" data-page="profile">Профиль</button>
+          <button class="nav-btn" data-page="calendar">Календарь</button>
+          <button class="nav-btn" data-page="records">Записи</button>
+          <button class="nav-btn" data-page="contacts">Контакты</button>
+        </div>
+      </nav>
+
+      <div class="hero-content">
+        <div>
+          <span class="badge">WEB-интерфейс учета питомцев</span>
+          <h1>Все данные о питомце — в одном удобном сервисе</h1>
+          <p>Храните сведения о питомцах, фотографиях, прививках, осмотрах, событиях и важных записях. Каждый владелец видит только своих питомцев.</p>
+          <div class="hero-actions">
+            <button class="primary" data-open="profile">Мои питомцы</button>
+            <button class="secondary" data-open="calendar">Открыть календарь</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="pet-photo">🐶</div>
+          <h3>Личный кабинет владельца</h3>
+          <p>Авторизация, фото питомца и записи по каждому животному.</p>
+          <div class="status-row">
+            <span>Статус</span><b id="heroUserStatus">Гость</b>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page active" id="home">
+        <div class="section-title">
+          <h2>Возможности приложения</h2>
+          <p>Проект создан для централизованного хранения и быстрого доступа к информации о домашних питомцах.</p>
+        </div>
+        <div class="features">
+          <article><span>👤</span><h3>Личный профиль</h3><p>Вход и выход из аккаунта владельца. Питомцы привязаны к конкретному пользователю.</p></article>
+          <article><span>📷</span><h3>Фото питомца</h3><p>Можно прикрепить фотографию с компьютера или телефона прямо в карточку питомца.</p></article>
+          <article><span>💉</span><h3>Прививки и осмотры</h3><p>Учет медицинских процедур, ветеринарных посещений и плановых мероприятий.</p></article>
+          <article><span>📅</span><h3>Календарь событий</h3><p>Добавление дат кормления, прогулок, осмотров, стрижек и других событий.</p></article>
+        </div>
+      </section>
+
+      <section class="page" id="about">
+        <div class="info-card wide">
+          <h2>О проекте</h2>
+          <p>PetCare — учебный WEB-интерфейс, разработанный в рамках выпускной квалификационной работы по теме учета информации о домашнем питомце.</p>
+          <div class="timeline">
+            <div><b>2026</b><span>Проектирование структуры интерфейса</span></div>
+            <div><b>2026</b><span>Разработка профиля владельца, карточек питомцев и локального хранения данных</span></div>
+            <div><b>2026</b><span>Добавление фотографий, календаря событий и адаптации под разные устройства</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="auth">
+        <div class="auth-grid">
+          <div class="info-card">
+            <h2>Вход в профиль</h2>
+            <p class="muted">Введите имя и пароль. Если такого профиля нет, его можно создать справа.</p>
+            <form id="loginForm" class="stack-form">
+              <input name="login" placeholder="Имя пользователя" required>
+              <input name="password" type="password" placeholder="Пароль" required>
+              <button class="primary" type="submit">Войти</button>
+            </form>
+          </div>
+
+          <div class="info-card">
+            <h2>Регистрация</h2>
+            <p class="muted">Для учебного проекта данные сохраняются локально в браузере.</p>
+            <form id="registerForm" class="stack-form">
+              <input name="name" placeholder="Имя владельца" required>
+              <input name="email" placeholder="Email">
+              <input name="phone" placeholder="Телефон">
+              <input name="password" type="password" placeholder="Пароль" required>
+              <button class="secondary dark" type="submit">Создать профиль</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="profile">
+        <div class="profile-grid">
+          <aside class="info-card owner-card">
+            <h2>Профиль владельца</h2>
+            <div id="loginNotice" class="notice">Для работы с питомцами войдите в профиль.</div>
+            <label>Имя владельца<input id="ownerName" placeholder="Например: Никита"></label>
+            <label>Телефон<input id="ownerPhone" placeholder="+7 999 000-00-00"></label>
+            <label>Email<input id="ownerEmail" placeholder="example@mail.ru"></label>
+            <button class="primary full" id="saveOwner">Сохранить профиль</button>
+            <button class="logout full" id="logoutBtn">Выйти из профиля</button>
+          </aside>
+
+          <section class="info-card">
+            <div class="top-line">
+              <h2>Мои питомцы</h2>
+              <input class="search" id="searchInput" placeholder="Поиск питомца...">
+            </div>
+            <form id="petForm" class="form-grid">
+              <input name="name" placeholder="Кличка *" required>
+              <input name="species" placeholder="Вид: кошка, собака...">
+              <input name="breed" placeholder="Порода">
+              <input type="date" name="birthDate">
+              <input name="gender" placeholder="Пол">
+              <label class="file-label">Фото питомца
+                <input type="file" name="photoFile" accept="image/*">
+              </label>
+              <textarea name="notes" placeholder="Особенности питомца"></textarea>
+              <button class="primary" type="submit">Добавить питомца</button>
+            </form>
+            <div class="pets-grid" id="petsGrid"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="calendar">
+        <div class="info-card wide">
+          <div class="top-line">
+            <h2>Календарь и события</h2>
+            <select id="eventPetSelect"></select>
+          </div>
+          <form id="eventForm" class="form-grid">
+            <input type="date" name="date" required>
+            <select name="type" required>
+              <option value="Прививка">Прививка</option>
+              <option value="Осмотр">Осмотр</option>
+              <option value="Кормление">Кормление</option>
+              <option value="Прогулка">Прогулка</option>
+              <option value="Груминг">Груминг</option>
+              <option value="Другое">Другое</option>
+            </select>
+            <input name="title" placeholder="Название события *" required>
+            <textarea name="comment" placeholder="Комментарий"></textarea>
+            <button class="primary" type="submit">Добавить событие</button>
+          </form>
+          <div class="events" id="eventsList"></div>
+        </div>
+      </section>
+
+      <section class="page" id="records">
+        <div class="info-card wide">
+          <h2>Записи и сведения</h2>
+          <p>Здесь отображается общая история процедур, прививок, осмотров и других записей по питомцам текущего владельца.</p>
+          <div class="records-list" id="recordsList"></div>
+        </div>
+      </section>
+
+      <section class="page" id="contacts">
+        <div class="contacts-grid">
+          <div class="info-card">
+            <h2>Контакты</h2>
+            <p><b>Поддержка:</b> support@petcare.ru</p>
+            <p><b>Телефон:</b> +7 900 000-00-00</p>
+            <p><b>Адрес:</b> г. Москва, учебный проект</p>
+          </div>
+          <div class="info-card">
+            <h2>Обратная связь</h2>
+            <input placeholder="Ваше имя">
+            <input placeholder="Email">
+            <textarea placeholder="Сообщение"></textarea>
+            <button class="primary">Отправить</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>PetCare © 2026. Учебная версия WEB-приложения.</footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
